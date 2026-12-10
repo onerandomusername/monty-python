@@ -255,7 +255,9 @@ class CodeSnippets(commands.Cog, name="Code Snippets"):
             start_line = int(start_line)
             end_line = int(end_line)
 
-        split_file_contents = file_contents.splitlines()
+        # we want to split on either \n or \r\n; str.splitlines would also split on \f or \v,
+        # which is wrong here; re.split is slow; so just split on \n and remove \r later
+        split_file_contents = file_contents.split("\n")
 
         # Make sure that the specified lines are in range
         if start_line > end_line:
@@ -266,7 +268,7 @@ class CodeSnippets(commands.Cog, name="Code Snippets"):
         end_line = min(len(split_file_contents), end_line)
 
         # Gets the code lines, dedents them, and inserts zero-width spaces to prevent Markdown injection
-        required = "\n".join(split_file_contents[start_line - 1 : end_line])
+        required = "\n".join(line.removesuffix("\r") for line in split_file_contents[start_line - 1 : end_line])
         required = textwrap.dedent(required).rstrip().replace("`", "`\u200b")
 
         # Extracts the code language and checks whether it's a "valid" language
