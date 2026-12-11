@@ -405,7 +405,7 @@ class IconsCls(BaseModel):
     questionmark: str = "https://cdn.discordapp.com/emojis/512367613339369475.png"
     bookmark: str = "https://cdn.discordapp.com/emojis/654080405988966419.png?width=20&height=20"
     github_avatar_url: str = "https://avatars1.githubusercontent.com/u/9919"
-    python_discourse: str = "https://global.discourse-cdn.com/business6/uploads/python1/optimized/1X/4c06143de7870c35963b818b15b395092a434991_2_180x180.png"
+    python_discourse: str = "https://us1.discourse-cdn.com/flex002/uploads/python1/optimized/1X/4c06143de7870c35963b818b15b395092a434991_2_180x180.png"
 
 
 ## Feature Management
